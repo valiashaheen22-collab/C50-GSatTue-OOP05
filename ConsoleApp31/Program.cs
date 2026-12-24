@@ -183,37 +183,51 @@
 #region Q9 - Static Field
 
 // Add a static field
-private static int TotalShipmentsCreated;
+//private static int TotalShipmentsCreated;
 
-// Track the total number of shipments
-protected Shipment(string trackingCode, string description,
-                   decimal weight, decimal deliveryFee,
-                   string city, string street, int buildingNumber)
+//// Track the total number of shipments
+//protected Shipment(string trackingCode, string description,
+//                   decimal weight, decimal deliveryFee,
+//                   string city, string street, int buildingNumber)
+//{
+//    if (string.IsNullOrWhiteSpace(trackingCode))
+//        throw new ArgumentException("Tracking code is required.");
+
+//    if (string.IsNullOrWhiteSpace(description))
+//        throw new ArgumentException("Description is required.");
+
+//    if (deliveryFee <= 0)
+//        throw new ArgumentException("Delivery fee must be positive.");
+
+//    TrackingCode = trackingCode.Trim();
+//    Description = description.Trim();
+//    UpdateWeight(weight);
+//    DeliveryFee = deliveryFee;
+
+//    Destination = new DeliveryAddress(city, street, buildingNumber);
+
+//    // Increment the counter
+//    TotalShipmentsCreated++;
+//}
+
+////  Display the shared counter
+//public static void TestStaticField()
+//{
+//    Console.WriteLine("Total Shipments Created: " + TotalShipmentsCreated);
+//}
+
+#endregion
+#region Q10 - Static Constructor
+
+// Create a static constructor
+static Shipment()
 {
-    if (string.IsNullOrWhiteSpace(trackingCode))
-        throw new ArgumentException("Tracking code is required.");
+    //  Initialize the counter and display a message
+    TotalShipmentsCreated = 0;
 
-    if (string.IsNullOrWhiteSpace(description))
-        throw new ArgumentException("Description is required.");
-
-    if (deliveryFee <= 0)
-        throw new ArgumentException("Delivery fee must be positive.");
-
-    TrackingCode = trackingCode.Trim();
-    Description = description.Trim();
-    UpdateWeight(weight);
-    DeliveryFee = deliveryFee;
-
-    Destination = new DeliveryAddress(city, street, buildingNumber);
-
-    // Increment the counter
-    TotalShipmentsCreated++;
+    Console.WriteLine("Shipment System Initialized");
 }
 
-//  Display the shared counter
-public static void TestStaticField()
-{
-    Console.WriteLine("Total Shipments Created: " + TotalShipmentsCreated);
-}
+// The static constructor is called automatically
 
 #endregion
