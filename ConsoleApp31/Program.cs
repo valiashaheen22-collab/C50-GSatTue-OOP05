@@ -99,20 +99,47 @@
 #region Q6 - Object Copying
 
 //  Create CopyShipment method
-public Shipment CopyShipment()
+//public Shipment CopyShipment()
+//{
+//    //  Create a copy of the current shipment
+//    return (Shipment)MemberwiseClone();
+//}
+
+////  Demonstrate assignment and object copying
+//public static void TestObjectCopying(Shipment shipment1)
+//{
+//    Shipment shipment2 = shipment1;
+//    Shipment shipment3 = shipment1.CopyShipment();
+
+//    Console.WriteLine(ReferenceEquals(shipment1, shipment2));
+//    Console.WriteLine(ReferenceEquals(shipment1, shipment3));
+//}
+
+#endregion
+#region Q7- Shallow Copy
+
+// Create ShallowCopy method
+public Shipment ShallowCopy()
 {
-    //  Create a copy of the current shipment
+    //  Use MemberwiseClone
     return (Shipment)MemberwiseClone();
 }
 
-//  Demonstrate assignment and object copying
-public static void TestObjectCopying(Shipment shipment1)
+public static void TestShallowCopy(Shipment original)
 {
-    Shipment shipment2 = shipment1;
-    Shipment shipment3 = shipment1.CopyShipment();
+    Shipment copy = original.ShallowCopy();
 
-    Console.WriteLine(ReferenceEquals(shipment1, shipment2));
-    Console.WriteLine(ReferenceEquals(shipment1, shipment3));
+    //  Check if shipments are different objects
+    Console.WriteLine(ReferenceEquals(original, copy));
+
+    //  Check if they share the same address
+    Console.WriteLine(ReferenceEquals(original.Destination, copy.Destination));
+
+    //  Change the address through the copied shipment
+    copy.Destination.City = "Giza";
+
+    Console.WriteLine(original.Destination.City);
+    Console.WriteLine(copy.Destination.City);
 }
 
 #endregion
