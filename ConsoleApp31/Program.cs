@@ -360,30 +360,80 @@
 #endregion
 #region Q15 - Partial Method
 // Declare the partial method
-partial void OnTrackingStatusChanged(string newStatus);
+//partial void OnTrackingStatusChanged(string newStatus);
 
-// Call it from UpdateTrackingStatus
-public void UpdateTrackingStatus(string newStatus)
-{
-    if (string.IsNullOrWhiteSpace(newStatus))
-        return;
+//// Call it from UpdateTrackingStatus
+//public void UpdateTrackingStatus(string newStatus)
+//{
+//    if (string.IsNullOrWhiteSpace(newStatus))
+//        return;
 
-    newStatus = newStatus.Trim();
+//    newStatus = newStatus.Trim();
 
-    if (string.Equals(TrackingStatus, newStatus,
-        StringComparison.OrdinalIgnoreCase))
-        return;
+//    if (string.Equals(TrackingStatus, newStatus,
+//        StringComparison.OrdinalIgnoreCase))
+//        return;
 
-    TrackingStatus = newStatus;
+//    TrackingStatus = newStatus;
 
-    OnTrackingStatusChanged(newStatus);
-}
-// Implement the partial method
-partial void OnTrackingStatusChanged(string newStatus)
-{
-    // Display a message when the status changes
-    Console.WriteLine("Tracking status changed to: " + newStatus);
-}
-
+//    OnTrackingStatusChanged(newStatus);
+//}
+//// Implement the partial method
+//partial void OnTrackingStatusChanged(string newStatus)
+//{
+//    // Display a message when the status changes
+//    Console.WriteLine("Tracking status changed to: " + newStatus);
+//}
 #endregion
+#region Q16 - Main Checklist
+
+//  Reference assignment
+Shipment shipment2 = shipment1;
+
+// Check if both variables reference the same object
+Console.WriteLine(ReferenceEquals(shipment1, shipment2));
+
+//  Create a shallow copy
+//  Check if both shipments share the same address
+Shipment.TestShallowCopy(shipment1);
+
+//  Create a deep copy
+//  Check if both shipments have different addresses
+Shipment.TestDeepCopy(shipment1);
+
+// Demonstrate the static counter
+Shipment.TestStaticField();
+
+// Static constructor runs automatically
+
+// Call GetTotalShipmentsCreated
+Console.WriteLine("Total Shipments Created : "
+    + Shipment.GetTotalShipmentsCreated());
+
+// Use DeliveryUtilities
+DeliveryUtilities.PrintSeparator();
+DeliveryUtilities.PrintSystemTitle();
+DeliveryUtilities.PrintSeparator();
+
+//  Use ShipmentExtensions
+Shipment[] shipments = { shipment1, express, international };
+
+foreach (Shipment shipment in shipments)
+{
+    //  Demonstrate GetSummary
+    Console.WriteLine(shipment.GetSummary());
+
+    //  Demonstrate IsDelivered
+    Console.WriteLine(shipment.IsDelivered());
+}
+
+//  Demonstrate the partial Shipment class
+Console.WriteLine(shipment1.TrackingStatus);
+
+// Demonstrate the partial method
+shipment1.UpdateTrackingStatus("Out For Delivery");
+
+// Keep Assignment 04 functionality
+center.PrintTrackingStatuses();
+
 #endregion
