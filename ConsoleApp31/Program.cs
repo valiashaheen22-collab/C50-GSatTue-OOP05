@@ -234,17 +234,43 @@
 #region Q11 - Static Method
 
 // Create a static method
-public static int GetTotalShipmentsCreated()
-{
-    // Return the total number of shipments
-    return TotalShipmentsCreated;
-}
+//public static int GetTotalShipmentsCreated()
+//{
+//    // Return the total number of shipments
+//    return TotalShipmentsCreated;
+//}
 
-// Call the method without creating an object
-public static void TestStaticMethod()
+//// Call the method without creating an object
+//public static void TestStaticMethod()
+//{
+//    Console.WriteLine("Total Shipments Created : "
+//        + Shipment.GetTotalShipmentsCreated());
+//}
+
+#endregion
+#region  Q12- Static Class
+
+// Create a static class
+public static class DeliveryUtilities
 {
-    Console.WriteLine("Total Shipments Created : "
-        + Shipment.GetTotalShipmentsCreated());
+    //  Add static methods
+    public static void PrintSeparator()
+    {
+        Console.WriteLine("=");
+    }
+
+    public static void PrintSystemTitle()
+    {
+        Console.WriteLine("Delivery Center");
+    }
+
+    // Use both methods to print the header
+    public static void PrintHeader()
+    {
+        PrintSeparator();
+        PrintSystemTitle();
+        PrintSeparator();
+    }
 }
 
 #endregion
