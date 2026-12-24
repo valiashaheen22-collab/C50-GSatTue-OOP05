@@ -119,27 +119,64 @@
 #region Q7- Shallow Copy
 
 // Create ShallowCopy method
-public Shipment ShallowCopy()
+//public Shipment ShallowCopy()
+//{
+//    //  Use MemberwiseClone
+//    return (Shipment)MemberwiseClone();
+//}
+
+//public static void TestShallowCopy(Shipment original)
+//{
+//    Shipment copy = original.ShallowCopy();
+
+//    //  Check if shipments are different objects
+//    Console.WriteLine(ReferenceEquals(original, copy));
+
+//    //  Check if they share the same address
+//    Console.WriteLine(ReferenceEquals(original.Destination, copy.Destination));
+
+//    //  Change the address through the copied shipment
+//    copy.Destination.City = "Giza";
+
+//    Console.WriteLine(original.Destination.City);
+//    Console.WriteLine(copy.Destination.City);
+//}
+
+#endregion
+#region Q8- Deep Copy
+
+// Create DeepCopy method
+public Shipment DeepCopy()
 {
-    //  Use MemberwiseClone
-    return (Shipment)MemberwiseClone();
+    // Create a new shipment and a new address
+    Shipment copy = ShallowCopy();
+
+    copy.Destination = new DeliveryAddress(
+        Destination.City,
+        Destination.Street,
+        Destination.BuildingNumber
+    );
+
+    return copy;
 }
 
-public static void TestShallowCopy(Shipment original)
+// Change the copied address and check the original
+public static void TestDeepCopy(Shipment original)
 {
-    Shipment copy = original.ShallowCopy();
+    Shipment copy = original.DeepCopy();
 
-    //  Check if shipments are different objects
-    Console.WriteLine(ReferenceEquals(original, copy));
+    Console.WriteLine("Before Change");
+    Console.WriteLine("Original: " + original.Destination.City);
+    Console.WriteLine("Copied: " + copy.Destination.City);
 
-    //  Check if they share the same address
-    Console.WriteLine(ReferenceEquals(original.Destination, copy.Destination));
-
-    //  Change the address through the copied shipment
     copy.Destination.City = "Giza";
 
-    Console.WriteLine(original.Destination.City);
-    Console.WriteLine(copy.Destination.City);
+    Console.WriteLine("After Change");
+    Console.WriteLine("Original: " + original.Destination.City);
+    Console.WriteLine("Copied: " + copy.Destination.City);
+
+    Console.WriteLine("Same DeliveryAddress object?");
+    Console.WriteLine(ReferenceEquals(original.Destination, copy.Destination));
 }
 
 #endregion
