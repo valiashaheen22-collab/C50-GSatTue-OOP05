@@ -220,14 +220,31 @@
 #region Q10 - Static Constructor
 
 // Create a static constructor
-static Shipment()
-{
-    //  Initialize the counter and display a message
-    TotalShipmentsCreated = 0;
+//static Shipment()
+//{
+//    //  Initialize the counter and display a message
+//    TotalShipmentsCreated = 0;
 
-    Console.WriteLine("Shipment System Initialized");
-}
+//    Console.WriteLine("Shipment System Initialized");
+//}
 
 // The static constructor is called automatically
+
+#endregion
+#region Q11 - Static Method
+
+// Create a static method
+public static int GetTotalShipmentsCreated()
+{
+    // Return the total number of shipments
+    return TotalShipmentsCreated;
+}
+
+// Call the method without creating an object
+public static void TestStaticMethod()
+{
+    Console.WriteLine("Total Shipments Created : "
+        + Shipment.GetTotalShipmentsCreated());
+}
 
 #endregion
