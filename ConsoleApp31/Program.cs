@@ -79,20 +79,40 @@
 #region Q5 - Partial Classes and Partial Methods
 
 // a) What is a Partial Class?
- A partial class is a class that can be divided into
- multiple files using the "partial" keyword
+//A partial class is a class that can be divided into
+//multiple files using the "partial" keyword
 
 // b)Why would a developer split one class into multiple files?
- To organize the code, make it easier to maintain
- and allow multiple developers to work on the same class
+//To organize the code, make it easier to maintain
+//and allow multiple developers to work on the same class
 
 // c)) What is a Partial Method?
- A partial method is a method declared in one part
- of a partial class and can be implemented in another part
+//A partial method is a method declared in one part
+//of a partial class and can be implemented in another part
 
 // d)What happens if a declared partial method has no implementation?
- If the implementation is optional, the compiler removes
- the method declaration and all calls to it
-If it is required a compilation error occurs
+// If the implementation is optional, the compiler removes
+// the method declaration and all calls to it
+//If it is required a compilation error occurs
+
+#endregion
+#region Q6 - Object Copying
+
+//  Create CopyShipment method
+public Shipment CopyShipment()
+{
+    //  Create a copy of the current shipment
+    return (Shipment)MemberwiseClone();
+}
+
+//  Demonstrate assignment and object copying
+public static void TestObjectCopying(Shipment shipment1)
+{
+    Shipment shipment2 = shipment1;
+    Shipment shipment3 = shipment1.CopyShipment();
+
+    Console.WriteLine(ReferenceEquals(shipment1, shipment2));
+    Console.WriteLine(ReferenceEquals(shipment1, shipment3));
+}
 
 #endregion
