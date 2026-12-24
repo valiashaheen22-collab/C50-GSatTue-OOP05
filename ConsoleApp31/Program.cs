@@ -251,25 +251,70 @@
 #region  Q12- Static Class
 
 // Create a static class
-public static class DeliveryUtilities
+//public static class DeliveryUtilities
+//{
+//    //  Add static methods
+//    public static void PrintSeparator()
+//    {
+//        Console.WriteLine("=");
+//    }
+
+//    public static void PrintSystemTitle()
+//    {
+//        Console.WriteLine("Delivery Center");
+//    }
+
+//    // Use both methods to print the header
+//    public static void PrintHeader()
+//    {
+//        PrintSeparator();
+//        PrintSystemTitle();
+//        PrintSeparator();
+//    }
+//}
+
+#endregion
+#region Q13- Extension Methods
+
+namespace SmartDelivery;
+
+// Create a static class
+public static class ShipmentExtensions
 {
-    //  Add static methods
-    public static void PrintSeparator()
+    // Create GetSummary method
+    public static string GetSummary(this Shipment shipment)
     {
-        Console.WriteLine("=");
+        //  Display shipment information
+        string type = shipment.GetType().Name.Replace("Shipment", "");
+        string status = GetStatus(shipment);
+
+        return $"{shipment.TrackingCode} | {type} | {shipment.Weight} KG | {status}";
     }
 
-    public static void PrintSystemTitle()
+    //  Create IsDelivered method
+    public static bool IsDelivered(this Shipment shipment)
     {
-        Console.WriteLine("Delivery Center");
+        // Return true only if the status is Delivered
+        return string.Equals(GetStatus(shipment), "Delivered",
+                             StringComparison.OrdinalIgnoreCase);
     }
 
-    // Use both methods to print the header
-    public static void PrintHeader()
+    // Get the status from the tracking message
+    private static string GetStatus(Shipment shipment)
     {
-        PrintSeparator();
-        PrintSystemTitle();
-        PrintSeparator();
+        string code = shipment.TrackingCode;
+        string status = shipment.GetTrackingStatus();
+
+        return status.Replace($"Shipment {code} is ", "")
+                     .Replace($"Shipment {code} has been ", "")
+                     .TrimEnd('.');
+    }
+
+    // Test extension methods
+    public static void TestExtensionMethods(Shipment shipment)
+    {
+        Console.WriteLine(shipment.GetSummary());
+        Console.WriteLine("Delivered? " + shipment.IsDelivered());
     }
 }
 
