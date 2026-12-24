@@ -321,40 +321,69 @@
 #endregion
 #region Q14 - Partial Shipment Class
 
-namespace SmartDelivery;
+//namespace SmartDelivery;
 
-//  Create the second part of Shipment
-public abstract partial class Shipment
+////  Create the second part of Shipment
+//public abstract partial class Shipment
+//{
+//    // Store the tracking status
+//    public string TrackingStatus { get; private set; }
+
+//    // Get the tracking status
+//    public string GetTrackingStatus()
+//    {
+//        if (string.Equals(TrackingStatus, "Delivered",
+//            StringComparison.OrdinalIgnoreCase))
+//        {
+//            return $"Shipment {TrackingCode} has been Delivered.";
+//        }
+
+//        return $"Shipment {TrackingCode} is {TrackingStatus}.";
+//    }
+
+//    //  Update the tracking status
+//    public void UpdateTrackingStatus(string newStatus)
+//    {
+//        if (string.IsNullOrWhiteSpace(newStatus))
+//            return;
+
+//        newStatus = newStatus.Trim();
+
+//        if (string.Equals(TrackingStatus, newStatus,
+//            StringComparison.OrdinalIgnoreCase))
+//            return;
+
+//        TrackingStatus = newStatus;
+//    }
+//}
+
+#endregion
+#region Q15 - Partial Method
+// Declare the partial method
+partial void OnTrackingStatusChanged(string newStatus);
+
+// Call it from UpdateTrackingStatus
+public void UpdateTrackingStatus(string newStatus)
 {
-    // Store the tracking status
-    public string TrackingStatus { get; private set; }
+    if (string.IsNullOrWhiteSpace(newStatus))
+        return;
 
-    // Get the tracking status
-    public string GetTrackingStatus()
-    {
-        if (string.Equals(TrackingStatus, "Delivered",
-            StringComparison.OrdinalIgnoreCase))
-        {
-            return $"Shipment {TrackingCode} has been Delivered.";
-        }
+    newStatus = newStatus.Trim();
 
-        return $"Shipment {TrackingCode} is {TrackingStatus}.";
-    }
+    if (string.Equals(TrackingStatus, newStatus,
+        StringComparison.OrdinalIgnoreCase))
+        return;
 
-    //  Update the tracking status
-    public void UpdateTrackingStatus(string newStatus)
-    {
-        if (string.IsNullOrWhiteSpace(newStatus))
-            return;
+    TrackingStatus = newStatus;
 
-        newStatus = newStatus.Trim();
-
-        if (string.Equals(TrackingStatus, newStatus,
-            StringComparison.OrdinalIgnoreCase))
-            return;
-
-        TrackingStatus = newStatus;
-    }
+    OnTrackingStatusChanged(newStatus);
+}
+// Implement the partial method
+partial void OnTrackingStatusChanged(string newStatus)
+{
+    // Display a message when the status changes
+    Console.WriteLine("Tracking status changed to: " + newStatus);
 }
 
+#endregion
 #endregion
