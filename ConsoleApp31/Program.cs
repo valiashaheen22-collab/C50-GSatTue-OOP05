@@ -276,45 +276,84 @@
 #endregion
 #region Q13- Extension Methods
 
+//namespace SmartDelivery;
+
+//// Create a static class
+//public static class ShipmentExtensions
+//{
+//    // Create GetSummary method
+//    public static string GetSummary(this Shipment shipment)
+//    {
+//        //  Display shipment information
+//        string type = shipment.GetType().Name.Replace("Shipment", "");
+//        string status = GetStatus(shipment);
+
+//        return $"{shipment.TrackingCode} | {type} | {shipment.Weight} KG | {status}";
+//    }
+
+//    //  Create IsDelivered method
+//    public static bool IsDelivered(this Shipment shipment)
+//    {
+//        // Return true only if the status is Delivered
+//        return string.Equals(GetStatus(shipment), "Delivered",
+//                             StringComparison.OrdinalIgnoreCase);
+//    }
+
+//    // Get the status from the tracking message
+//    private static string GetStatus(Shipment shipment)
+//    {
+//        string code = shipment.TrackingCode;
+//        string status = shipment.GetTrackingStatus();
+
+//        return status.Replace($"Shipment {code} is ", "")
+//                     .Replace($"Shipment {code} has been ", "")
+//                     .TrimEnd('.');
+//    }
+
+//    // Test extension methods
+//    public static void TestExtensionMethods(Shipment shipment)
+//    {
+//        Console.WriteLine(shipment.GetSummary());
+//        Console.WriteLine("Delivered? " + shipment.IsDelivered());
+//    }
+//}
+
+#endregion
+#region Q14 - Partial Shipment Class
+
 namespace SmartDelivery;
 
-// Create a static class
-public static class ShipmentExtensions
+//  Create the second part of Shipment
+public abstract partial class Shipment
 {
-    // Create GetSummary method
-    public static string GetSummary(this Shipment shipment)
-    {
-        //  Display shipment information
-        string type = shipment.GetType().Name.Replace("Shipment", "");
-        string status = GetStatus(shipment);
+    // Store the tracking status
+    public string TrackingStatus { get; private set; }
 
-        return $"{shipment.TrackingCode} | {type} | {shipment.Weight} KG | {status}";
+    // Get the tracking status
+    public string GetTrackingStatus()
+    {
+        if (string.Equals(TrackingStatus, "Delivered",
+            StringComparison.OrdinalIgnoreCase))
+        {
+            return $"Shipment {TrackingCode} has been Delivered.";
+        }
+
+        return $"Shipment {TrackingCode} is {TrackingStatus}.";
     }
 
-    //  Create IsDelivered method
-    public static bool IsDelivered(this Shipment shipment)
+    //  Update the tracking status
+    public void UpdateTrackingStatus(string newStatus)
     {
-        // Return true only if the status is Delivered
-        return string.Equals(GetStatus(shipment), "Delivered",
-                             StringComparison.OrdinalIgnoreCase);
-    }
+        if (string.IsNullOrWhiteSpace(newStatus))
+            return;
 
-    // Get the status from the tracking message
-    private static string GetStatus(Shipment shipment)
-    {
-        string code = shipment.TrackingCode;
-        string status = shipment.GetTrackingStatus();
+        newStatus = newStatus.Trim();
 
-        return status.Replace($"Shipment {code} is ", "")
-                     .Replace($"Shipment {code} has been ", "")
-                     .TrimEnd('.');
-    }
+        if (string.Equals(TrackingStatus, newStatus,
+            StringComparison.OrdinalIgnoreCase))
+            return;
 
-    // Test extension methods
-    public static void TestExtensionMethods(Shipment shipment)
-    {
-        Console.WriteLine(shipment.GetSummary());
-        Console.WriteLine("Delivered? " + shipment.IsDelivered());
+        TrackingStatus = newStatus;
     }
 }
 
