@@ -61,18 +61,38 @@
 #region Q4 - Extension Methods
 
 // a)What is an Extension Method?
- An extension method adds new functionality to an existing
- class without changing its original code
+//An extension method adds new functionality to an existing
+//class without changing its original code
 
 // b) What keyword must be used in the first parameter of an extension method? 
-The "this" keyword must be used before the first parameter
+//The "this" keyword must be used before the first parameter
 
 // c) Where must an extension method be declared?
- It must be a static method inside a top level
-nongeneric static class
+// It must be a static method inside a top level
+//nongeneric static class
 
 // d) Can an extension method access private members of the class it extends?
- No an extension method cannot directly access
-private members of the class it extends
+// No an extension method cannot directly access
+//private members of the class it extends
+
+#endregion
+#region Q5 - Partial Classes and Partial Methods
+
+// a) What is a Partial Class?
+ A partial class is a class that can be divided into
+ multiple files using the "partial" keyword
+
+// b)Why would a developer split one class into multiple files?
+ To organize the code, make it easier to maintain
+ and allow multiple developers to work on the same class
+
+// c)) What is a Partial Method?
+ A partial method is a method declared in one part
+ of a partial class and can be implemented in another part
+
+// d)What happens if a declared partial method has no implementation?
+ If the implementation is optional, the compiler removes
+ the method declaration and all calls to it
+If it is required a compilation error occurs
 
 #endregion
