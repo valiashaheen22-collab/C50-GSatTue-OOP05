@@ -39,22 +39,40 @@
 #region Q3 - Static Members
 
 // a)What is a static field, and how is it different from an instance field?
-A static field belongs to the class and is shared by all objects
- An instance field belongs to each object separately
+//A static field belongs to the class and is shared by all objects
+// An instance field belongs to each object separately
 
 // b)What is a static method? Can a static method directly access instance members? 
- A static method belongs to the class
-It cannot directly access instance members
- It needs an object to access them
+// A static method belongs to the class
+//It cannot directly access instance members
+// It needs an object to access them
 
 // c) What is a static constructor, and when is it executed? 
- A static constructor initializes static members
- It runs automatically only once before the first object
- is created or a static member is accessed
+//A static constructor initializes static members
+//It runs automatically only once before the first object
+//is created or a static member is accessed
 
 // d) What is a static class? Can you create an object from a static class? 
 
- A static class contains only static members
- We cannot create an object from a static class
+//A static class contains only static members
+//We cannot create an object from a static class
+
+#endregion
+#region Q4 - Extension Methods
+
+// a)What is an Extension Method?
+ An extension method adds new functionality to an existing
+ class without changing its original code
+
+// b) What keyword must be used in the first parameter of an extension method? 
+The "this" keyword must be used before the first parameter
+
+// c) Where must an extension method be declared?
+ It must be a static method inside a top level
+nongeneric static class
+
+// d) Can an extension method access private members of the class it extends?
+ No an extension method cannot directly access
+private members of the class it extends
 
 #endregion
