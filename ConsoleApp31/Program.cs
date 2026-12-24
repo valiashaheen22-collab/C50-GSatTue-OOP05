@@ -146,37 +146,74 @@
 #region Q8- Deep Copy
 
 // Create DeepCopy method
-public Shipment DeepCopy()
+//public Shipment DeepCopy()
+//{
+//    // Create a new shipment and a new address
+//    Shipment copy = ShallowCopy();
+
+//    copy.Destination = new DeliveryAddress(
+//        Destination.City,
+//        Destination.Street,
+//        Destination.BuildingNumber
+//    );
+
+//    return copy;
+//}
+
+//// Change the copied address and check the original
+//public static void TestDeepCopy(Shipment original)
+//{
+//    Shipment copy = original.DeepCopy();
+
+//    Console.WriteLine("Before Change");
+//    Console.WriteLine("Original: " + original.Destination.City);
+//    Console.WriteLine("Copied: " + copy.Destination.City);
+
+//    copy.Destination.City = "Giza";
+
+//    Console.WriteLine("After Change");
+//    Console.WriteLine("Original: " + original.Destination.City);
+//    Console.WriteLine("Copied: " + copy.Destination.City);
+
+//    Console.WriteLine("Same DeliveryAddress object?");
+//    Console.WriteLine(ReferenceEquals(original.Destination, copy.Destination));
+//}
+
+#endregion
+#region Q9 - Static Field
+
+// Add a static field
+private static int TotalShipmentsCreated;
+
+// Track the total number of shipments
+protected Shipment(string trackingCode, string description,
+                   decimal weight, decimal deliveryFee,
+                   string city, string street, int buildingNumber)
 {
-    // Create a new shipment and a new address
-    Shipment copy = ShallowCopy();
+    if (string.IsNullOrWhiteSpace(trackingCode))
+        throw new ArgumentException("Tracking code is required.");
 
-    copy.Destination = new DeliveryAddress(
-        Destination.City,
-        Destination.Street,
-        Destination.BuildingNumber
-    );
+    if (string.IsNullOrWhiteSpace(description))
+        throw new ArgumentException("Description is required.");
 
-    return copy;
+    if (deliveryFee <= 0)
+        throw new ArgumentException("Delivery fee must be positive.");
+
+    TrackingCode = trackingCode.Trim();
+    Description = description.Trim();
+    UpdateWeight(weight);
+    DeliveryFee = deliveryFee;
+
+    Destination = new DeliveryAddress(city, street, buildingNumber);
+
+    // Increment the counter
+    TotalShipmentsCreated++;
 }
 
-// Change the copied address and check the original
-public static void TestDeepCopy(Shipment original)
+//  Display the shared counter
+public static void TestStaticField()
 {
-    Shipment copy = original.DeepCopy();
-
-    Console.WriteLine("Before Change");
-    Console.WriteLine("Original: " + original.Destination.City);
-    Console.WriteLine("Copied: " + copy.Destination.City);
-
-    copy.Destination.City = "Giza";
-
-    Console.WriteLine("After Change");
-    Console.WriteLine("Original: " + original.Destination.City);
-    Console.WriteLine("Copied: " + copy.Destination.City);
-
-    Console.WriteLine("Same DeliveryAddress object?");
-    Console.WriteLine(ReferenceEquals(original.Destination, copy.Destination));
+    Console.WriteLine("Total Shipments Created: " + TotalShipmentsCreated);
 }
 
 #endregion
